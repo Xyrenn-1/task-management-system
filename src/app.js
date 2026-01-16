@@ -47,7 +47,33 @@ function initializeApp() {
         
         // Setup authentication event listeners
         setupAuthEventListeners();
-        
+
+
+
+// Update initializeApp function untuk include category stats
+function initializeApp() {
+    console.log('🚀 Initializing Task Management System...');
+    
+    // Initialize storage manager
+    storageManager = new StorageManager('taskApp');
+    
+    // Initialize task service
+    taskService = new TaskService(storageManager);
+    
+    // Set up event listeners
+    setupEventListeners();
+    
+    // Listen for task service events
+    taskService.addListener(handleTaskServiceEvent);
+    
+    // Render initial UI
+    renderTaskList();
+    renderTaskStats();
+    renderCategoryStats(); // NEW: Render category stats
+    
+    console.log('✅ Application initialized successfully!');
+    console.log(`📊 Loaded ${taskService.getAllTasks().length} existing tasks`);
+}
         // Create demo user jika belum ada
         createDemoUserIfNeeded();
         
@@ -92,6 +118,8 @@ function setupAuthEventListeners() {
                 handleLogin();
             }
         });
+
+        
     }
     
     // Register form
