@@ -9,8 +9,8 @@
  */
 
 if (typeof require !== 'undefined' && typeof module !== 'undefined' && module.exports) {
-    if (typeof User === 'undefined') {
-        User = require('../models/EnhancedTask');
+    if (typeof EnhancedTask === 'undefined') {
+        EnhancedTask = require('../models/EnhancedTask');
     }
 }
 
